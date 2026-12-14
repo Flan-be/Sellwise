@@ -10,7 +10,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "https://sellwise-web.onrender.com",
+      "package": "com.fwan.sellwiseapp",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",

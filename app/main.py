@@ -30,6 +30,8 @@ app = FastAPI(docs_url=None if prod else "/docs",
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(","),
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 db.users.create_index("firebase_uid", unique=True)
