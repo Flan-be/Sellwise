@@ -148,10 +148,15 @@ def watch(name: str):
             time.sleep(5)
 
 
-if __name__ == "__main__":
+def start(block: bool = False):
     threads = [threading.Thread(target=watch, args=(n,), daemon=True) for n in COLLECTIONS]
     threads.append(threading.Thread(target=summary_loop, daemon=True))
     for t in threads:
         t.start()
-    for t in threads:
-        t.join()
+    if block:
+        for t in threads:
+            t.join()
+
+
+if __name__ == "__main__":
+    start(block=True)

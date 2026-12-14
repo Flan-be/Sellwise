@@ -14,8 +14,14 @@ from .settings import router as settings_router
 from .exports import router as exports_router
 from .summary import build_summary
 import os
+from contextlib import asynccontextmanager
 
-
+@asynccontextmanager
+async def lifespan(app):
+    if os.environ.get("RUN_SYNC") == "1":
+        from sync.worker import start
+        start()
+    yield
 
 prod = bool(os.environ.get("RENDER"))
 app = FastAPI(docs_url=None if prod else "/docs",
