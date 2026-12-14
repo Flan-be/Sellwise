@@ -10,6 +10,7 @@ import Products from "./src/screens/Products";
 import Sales from "./src/screens/Sales";
 import SaleDetail from "./src/screens/SaleDetail";
 import Receipt from "./src/screens/Receipt";
+import Restock from "./src/screens/Restock";
 import { colors } from "./src/theme";
 
 // left, center, right
@@ -25,16 +26,18 @@ function Main() {
   const [tab, setTab] = useState("products");
   const [sale, setSale] = useState(null);       // selected sale
   const [view, setView] = useState(null);       // null | "detail" | "receipt"
+  const [restockOpen, setRestockOpen] = useState(false);
 
   // Android back button: receipt -> detail -> list
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (restockOpen) { setRestockOpen(false); return true; }
       if (view === "receipt") { setView("detail"); return true; }
       if (view === "detail") { setSale(null); setView(null); return true; }
       return false;
     });
     return () => sub.remove();
-  }, [view]);
+  }, [view, restockOpen]);
 
   if (loading) {
     return <View style={s.center}><ActivityIndicator color={colors.teal700} /></View>;
@@ -42,7 +45,7 @@ function Main() {
   if (!user) return <AuthScreen />;
 
   const openSale = (x) => { setSale(x); setView("detail"); };
-  const goTab = (k) => { setSale(null); setView(null); setTab(k); };
+  const goTab = (k) => { setSale(null); setView(null); setRestockOpen(false); setTab(k); };
 
   let body;
   if (sale && view === "receipt") body = <Receipt sale={sale} onBack={() => setView("detail")} />;
@@ -50,7 +53,8 @@ function Main() {
     body = <SaleDetail sale={sale} onBack={() => { setSale(null); setView(null); }}
                        onReceipt={() => setView("receipt")} />;
   }
-  else if (tab === "home") body = <Dashboard />;
+  else if (restockOpen) body = <Restock onBack={() => setRestockOpen(false)} />;
+  else if (tab === "home") body = <Dashboard onOpenRestock={() => setRestockOpen(true)} />;
   else if (tab === "sales") body = <Sales onOpen={openSale} />;
   else body = <Products />;
 

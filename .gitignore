@@ -26,3 +26,4 @@ dist-ssr
 .env*
 *sellwise-adminkey.json
 sellwise-adminkey.json*
+*adminkey*.json

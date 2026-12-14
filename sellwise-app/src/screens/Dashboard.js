@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../AuthContext";
 import { peso } from "../money";
 import { colors } from "../theme";
+
 
 const STATUS = { out: "Out", low: "Low", soon: "Soon" };
 
@@ -36,7 +37,7 @@ const Row = ({ left, sub, right }) => (
   </View>
 );
 
-export default function Dashboard() {
+export default function Dashboard({ onOpenRestock }) {
   const { user } = useAuth();
   const [data, setData] = useState(undefined);   // undefined = loading, null = no document yet
   const [error, setError] = useState("");
@@ -77,12 +78,15 @@ export default function Dashboard() {
         )) : <Text style={s.muted}>No sales yet.</Text>}
       </Panel>
 
-      <Panel title="Restock">
-        {data.restock?.length ? data.restock.map((r) => (
-          <Row key={r.id} left={`${r.name}  (${STATUS[r.status]})`}
-               sub={`Order ~${r.suggested_qty}`} right={`${r.stock_quantity} left`} />
-        )) : <Text style={s.muted}>Everything is well stocked.</Text>}
-      </Panel>
+      <Pressable onPress={onOpenRestock}>
+        <Panel title={`Restock${data.low_stock_count ? ` (${data.low_stock_count})` : ""}`}>
+          {data.restock?.length ? data.restock.map((r) => (
+            <Row key={r.id} left={`${r.name}  (${STATUS[r.status]})`}
+                sub={`Order ~${r.suggested_qty}`} right={`${r.stock_quantity} left`} />
+          )) : <Text style={s.muted}>Everything is well stocked.</Text>}
+          <Text style={s.viewAll}>View all →</Text>
+        </Panel>
+      </Pressable>
 
       <Panel title="Top earners this month">
         {data.top_products?.length ? data.top_products.map((p) => (
@@ -108,4 +112,5 @@ const s = StyleSheet.create({
   rowRight: { color: colors.teal900, fontWeight: "700" },
   muted: { color: colors.teal500, fontSize: 13, padding: 2 },
   error: { color: colors.danger, padding: 16 },
+  viewAll: { color: colors.teal700, fontWeight: "700", textAlign: "right" },
 });

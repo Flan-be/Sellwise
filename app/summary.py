@@ -66,4 +66,5 @@ def build_summary(uid: str, tz: int) -> dict:
         "expense_categories": categories[:3],
         "recent_sales": recent_sales,
         "restock": restock[:5],
+        "restock_all": restock
     }

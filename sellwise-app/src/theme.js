@@ -1,4 +1,11 @@
 export const colors = {
-  bg: "#efefe8", teal900: "#245858", teal700: "#2d6b6b", teal500: "#4f8582",
-  teal300: "#a5c2bd", teal100: "#dce6e2", danger: "#b3402f", white: "#ffffff",
+  bg: "#f5f8ee",
+  teal900: "#124d2b",
+  teal700: "#1d6b3f",
+  teal500: "#3b8559",
+  teal300: "#a8cdb4",
+  teal100: "#e1efd9",
+  lime: "#b2dc48",
+  danger: "#b3402f",
+  white: "#ffffff",
 };
