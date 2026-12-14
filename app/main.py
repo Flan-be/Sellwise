@@ -13,14 +13,17 @@ from .restock import router as restock_router
 from .settings import router as settings_router
 from .exports import router as exports_router
 from .summary import build_summary
+import os
 
-app = FastAPI()
+
+
+prod = bool(os.environ.get("RENDER"))
+app = FastAPI(docs_url=None if prod else "/docs",
+              redoc_url=None, openapi_url=None if prod else "/openapi.json")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(","),
 )
 
 db.users.create_index("firebase_uid", unique=True)
